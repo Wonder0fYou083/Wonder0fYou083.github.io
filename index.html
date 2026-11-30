@@ -32,7 +32,7 @@
       <a href="#projects">Projects</a>
       <a class="nav-opt" href="#education">Education</a>
       <a class="nav-opt" href="#contact">Contact</a>
-      <a class="nav-cv" href="cv/Kaiwen_Wu_Resume.pdf?v=2" target="_blank" rel="noopener">Resume</a>
+      <a class="nav-cv" href="cv/Kaiwen_Wu_Resume.pdf?v=3" target="_blank" rel="noopener">Resume</a>
     </div>
   </nav>
 </header>
@@ -44,7 +44,7 @@
       <h1 class="hero-name">Kaiwen Wu</h1>
       <p class="statement hero-line">Mathematics-Computer Science at UC San Diego, graduating June 2029. Quantitative developer at Triton Trading Group.</p>
       <div class="actions">
-        <a class="pill" href="cv/Kaiwen_Wu_Resume.pdf?v=2" target="_blank" rel="noopener">Resume</a>
+        <a class="pill" href="cv/Kaiwen_Wu_Resume.pdf?v=3" target="_blank" rel="noopener">Resume</a>
         <a class="go" href="mailto:kaw083@ucsd.edu">Email</a>
         <a class="go" href="https://github.com/Wonder0fYou083" target="_blank" rel="noopener">GitHub</a>
         <a class="go" href="https://www.linkedin.com/in/kaiwen-wu-676051377/" target="_blank" rel="noopener">LinkedIn</a>
@@ -58,14 +58,14 @@
       <ul class="rows">
         <li class="row">
           <div class="row-head">
-            <h3 class="row-title">Software Engineer Intern</h3>
+            <h3 class="row-title">Agent Infrastructure Engineer Intern</h3>
             <p class="row-org">Dubbing AI</p>
             <p class="row-meta">Jul 2026 – Aug 2026 · Shanghai, China</p>
           </div>
           <ul class="row-body bullets">
-            <li>Added long-term memory to a real-time voice agent by integrating authenticated extraction, scoped retrieval and lifecycle APIs with a C++/Go stack.</li>
-            <li>Reached <strong>100% knowledge Recall@1</strong>, <strong>99.5% slang Recall@1</strong> and <strong>13.36 ms p95 retrieval latency</strong> in retrieval evaluations by optimizing indexes with hash maps and hierarchical lookup.</li>
-            <li>Implemented a Redis-backed short-term memory cache for the company's agent product, used during RAG retrieval to cut response latency.</li>
+            <li>Built a memory system service for a voice AI agent, using PostgreSQL and lifecycle APIs with a C++/Go stack.</li>
+            <li>Reached <strong>100% knowledge Recall@5</strong>, <strong>99.5% slang Recall@5</strong> and <strong>13.36 ms p95 retrieval latency</strong> in retrieval evaluations by optimizing indexes with hash maps and hierarchical lookup, and storing the data in a tree structure.</li>
+            <li>Implemented a low-latency, Redis-backed short-term memory cache for the company's agent product, modeled on a CPU cache. It serves memory during RAG retrieval to cut response latency.</li>
           </ul>
         </li>
         <li class="row">
@@ -75,8 +75,8 @@
             <p class="row-meta">Oct 2026 – Present · California</p>
           </div>
           <ul class="row-body bullets">
-            <li>Develop trading algorithms, backtesting systems and tools for the division's quantitative research.</li>
-            <li>Build low-latency systems and fast factor calculations in modern C++.</li>
+            <li>Build low-latency systems and build and train small models (an MLP) on CPU, all in C++, for the division's quantitative research.</li>
+            <li>Research and backtest options strategies.</li>
           </ul>
         </li>
         <li class="row">
@@ -103,35 +103,35 @@
         <div class="project-head">
           <div>
             <h3 id="swe-title" class="head">swe_agent</h3>
-            <p class="statement">A coding agent for the terminal, written in Python with no agent framework. I ran it as a complete software project: planned in phases, built through pull requests with CI, sandboxed, evaluated, documented and released as v0.3.0.</p>
+            <p class="statement">A coding agent for the terminal, written in Python with no agent framework. I ran it as a complete software project: planned in phases, built through pull requests with CI, sandboxed, evaluated, documented and released. The latest release is v0.4.0.</p>
           </div>
           <dl class="facts">
             <div><dt>Stack</dt><dd>Python 3.12, httpx, pydantic, Typer, Docker</dd></div>
             <div><dt>Tooling</dt><dd>uv, pytest, pyright, ruff, GitHub Actions</dd></div>
-            <div><dt>Dates</dt><dd>Oct – Nov 2026</dd></div>
+            <div><dt>Dates</dt><dd>Oct 2026 – present</dd></div>
             <div><dt>Links</dt><dd><a class="go" href="https://github.com/Wonder0fYou083/swe_agent" target="_blank" rel="noopener">GitHub</a><a class="go" href="https://github.com/Wonder0fYou083/swe_agent/blob/main/docs/harness_eval_report/report.md" target="_blank" rel="noopener">Eval report</a></dd></div>
           </dl>
         </div>
 
         <ul class="figures" aria-label="swe_agent in numbers">
-          <li><b>4</b><span>tagged releases, v0.0.0 to v0.3.0</span></li>
-          <li><b>39</b><span>pull requests merged, each checked by CI</span></li>
-          <li><b>229</b><span>tests in the pytest suite</span></li>
+          <li><b>5</b><span>tagged releases, v0.0.0 to v0.4.0</span></li>
+          <li><b>48</b><span>pull requests merged, each checked by CI</span></li>
+          <li><b>280</b><span>tests in the pytest suite</span></li>
           <li><b>10/10</b><span>eval tasks passed, graded by hidden tests</span></li>
         </ul>
 
         <dl class="rows">
           <div class="row">
             <dt class="row-title">Plan</dt>
-            <dd class="row-body">Four phases, each closed with a devlog and a tagged release. Partway through I fixed the remaining scope in writing: sandbox, eval harness, then freeze.</dd>
+            <dd class="row-body">Five phases, each closed with a devlog and a tagged release. The first four built the single-task agent, the sandbox and the eval harness. Phase 4 turned it into a multi-turn assistant that tracks its context window.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Build</dt>
-            <dd class="row-body">Five layers: CLI, agent loop, model adapters, tools and telemetry. The loop is model call, tool call, observation, and it stops on a step, cost or wall-time budget. Anthropic and OpenAI adapters talk raw HTTP through httpx with retry and backoff, and share one internal message format. Streaming records time to first token.</dd>
+            <dd class="row-body">Five layers: CLI, agent loop, model adapters, tools and telemetry. The loop is model call, tool call, observation, and it stops on a step, cost or wall-time budget. A chat session runs many turns, each with the full history of the earlier ones and its own budgets. Each step reports how many tokens the context holds and, for models with a known window, how full it is, with a warning at 90%. Anthropic and OpenAI adapters talk raw HTTP through httpx with retry and backoff, and share one internal message format. Streaming records time to first token.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Test</dt>
-            <dd class="row-body">pytest covers the loop, both adapters, the sandbox, the CLI and the eval harness. A scripted model stands in for the API, so the suite runs without a key. pyright checks the source in strict mode; ruff lints and formats.</dd>
+            <dd class="row-body">pytest covers the loop, multi-turn sessions, context tracking, both adapters, the sandbox, the CLI and the eval harness. A scripted model stands in for the API, so the suite runs without a key. pyright checks the source in strict mode; ruff lints and formats.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Secure</dt>
@@ -143,11 +143,11 @@
           </div>
           <div class="row">
             <dt class="row-title">Release</dt>
-            <dd class="row-body">A Typer CLI that installs with pipx from GitHub and runs from any folder. GitHub Actions runs lint, type and test jobs on every pull request. MIT licensed.</dd>
+            <dd class="row-body">A Typer CLI that installs with pipx from GitHub and runs from any folder: <span class="nb">swe-agent run</span> for one task, <span class="nb">swe-agent chat</span> for a conversation. GitHub Actions runs lint, type and test jobs on every pull request. MIT licensed.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Observe</dt>
-            <dd class="row-body">Each run writes a JSONL trace: every step with its tokens, cache reads and writes, cost, timings and tool output. In the live run below, prompt caching made the run 31% cheaper. The tracer and logger were selected for the XERJ Corpus Hub.</dd>
+            <dd class="row-body">Each session writes one JSONL trace: every turn and step with its tokens, context size, cache reads and writes, cost, timings and tool output. In the live run below, prompt caching made the run 31% cheaper. The tracer and logger were selected for the XERJ Corpus Hub.</dd>
           </div>
         </dl>
 
@@ -172,7 +172,7 @@
               </dl>
             </div>
           </div>
-          <figcaption>A real run from the repo, abridged: the agent fixes a median bug in a small test repository. Not affiliated with Princeton's SWE-agent. <a class="go" href="https://github.com/Wonder0fYou083/swe_agent/blob/main/docs/live-run/cached.jsonl" target="_blank" rel="noopener">Full trace</a></figcaption>
+          <figcaption>A real run of the first working version, abridged: the agent fixes a median bug in a small test repository. Not affiliated with Princeton's SWE-agent. <a class="go" href="https://github.com/Wonder0fYou083/swe_agent/blob/main/docs/live-run/cached.jsonl" target="_blank" rel="noopener">Full trace</a></figcaption>
         </figure>
       </div>
     </article>
@@ -331,11 +331,11 @@
           <div class="row-head">
             <h3 class="row-title">B.S. Mathematics-Computer Science</h3>
             <p class="row-org">University of California, San Diego</p>
-            <p class="row-meta">Expected June 2029</p>
+            <p class="row-meta">Expected June 2029 · GPA 4.0/4.0</p>
           </div>
           <div class="row-body">
-            <p><strong>Coursework.</strong> Advanced Data Structures and Algorithms, Design and Analysis of Algorithms, Systems Programming, Computer Organization, Discrete Mathematics and Graph Theory, Linear Algebra.</p>
-            <p><strong>Honors.</strong> AIME II 10/15 (2024). AMC 12 top 5% (2024). One year of competitive programming in C++.</p>
+            <p><strong>Coursework.</strong> Advanced Data Structures and Algorithms, Operating Systems, Systems Programming, Computer Organization, Competitive Programming.</p>
+            <p><strong>Honors.</strong> AIME II 10/15 (2024). AMC 12 top 5% (2023).</p>
           </div>
         </li>
       </ul>
@@ -354,6 +354,10 @@
           <dt class="row-title">AI and data</dt>
           <dd class="row-body">LLM tool use, agent loops, RAG, embeddings, reranking, pandas, NumPy, SciPy, statsmodels, scikit-learn, ccxt</dd>
         </div>
+        <div class="row">
+          <dt class="row-title">Security foundations</dt>
+          <dd class="row-body">TCP/IP, HTTP, GDB, objdump, radare2, tcpdump, nmap, netdiscover, ettercap, hping</dd>
+        </div>
       </dl>
     </div>
   </section>
@@ -368,7 +372,7 @@
         <li><a class="go" href="mailto:kaw083@ucsd.edu">kaw083@ucsd.edu</a></li>
         <li><a class="go" href="https://www.linkedin.com/in/kaiwen-wu-676051377/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a class="go" href="https://github.com/Wonder0fYou083" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="go" href="cv/Kaiwen_Wu_Resume.pdf?v=2" target="_blank" rel="noopener">Resume (PDF)</a></li>
+        <li><a class="go" href="cv/Kaiwen_Wu_Resume.pdf?v=3" target="_blank" rel="noopener">Resume (PDF)</a></li>
       </ul>
     </div>
     <div class="legal">
