@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaiwen Wu | Mathematics-Computer Science at UC San Diego</title>
-  <meta name="description" content="Kaiwen Wu studies Mathematics-Computer Science at UC San Diego (graduating June 2029) and is a quantitative developer at Triton Trading Group. Experience, projects and resume.">
+  <meta name="description" content="Kaiwen Wu studies Mathematics-Computer Science at UC San Diego. Experience, projects and resume.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kaiwen Wu">
   <meta property="og:description" content="Mathematics-Computer Science at UC San Diego.">
   <meta property="og:url" content="https://wonder0fyou083.github.io/">
-  <meta property="og:image" content="https://wonder0fyou083.github.io/assets/og.png">
+  <meta property="og:image" content="https://wonder0fyou083.github.io/assets/og.png?v=2">
   <link rel="canonical" href="https://wonder0fyou083.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -42,7 +42,7 @@
   <section class="hero field field-white">
     <div class="wrap">
       <h1 class="hero-name">Kaiwen Wu</h1>
-      <p class="statement hero-line">Mathematics-Computer Science at UC San Diego, graduating June 2029. Quantitative developer at Triton Trading Group.</p>
+      <p class="statement hero-line">Mathematics-Computer Science at UC San Diego.</p>
       <div class="actions">
         <a class="pill" href="cv/Kaiwen_Wu_Resume.pdf?v=3" target="_blank" rel="noopener">Resume</a>
         <a class="go" href="mailto:kaw083@ucsd.edu">Email</a>
@@ -103,51 +103,55 @@
         <div class="project-head">
           <div>
             <h3 id="swe-title" class="head">swe_agent</h3>
-            <p class="statement">A coding agent for the terminal, written in Python with no agent framework. I ran it as a complete software project: planned in phases, built through pull requests with CI, sandboxed, evaluated, documented and released. The latest release is v0.4.0.</p>
+            <p class="statement">A coding agent for the terminal, written in Python with no agent framework. I ran it as a complete software project: planned in phases, built through pull requests with CI, sandboxed, evaluated, documented and released. The latest release is v0.5.0.</p>
           </div>
           <dl class="facts">
-            <div><dt>Stack</dt><dd>Python 3.12, httpx, pydantic, Typer, Docker</dd></div>
+            <div><dt>Stack</dt><dd>Python 3.12, httpx, pydantic, Typer, macOS Seatbelt, Docker</dd></div>
             <div><dt>Tooling</dt><dd>uv, pytest, pyright, ruff, GitHub Actions</dd></div>
             <div><dt>Dates</dt><dd>Oct 2026 – present</dd></div>
-            <div><dt>Links</dt><dd><a class="go" href="https://github.com/Wonder0fYou083/swe_agent" target="_blank" rel="noopener">GitHub</a><a class="go" href="https://github.com/Wonder0fYou083/swe_agent/blob/main/docs/harness_eval_report/report.md" target="_blank" rel="noopener">Eval report</a></dd></div>
+            <div><dt>Links</dt><dd><a class="go" href="https://github.com/Wonder0fYou083/swe_agent" target="_blank" rel="noopener">GitHub</a><a class="go" href="https://github.com/Wonder0fYou083/swe_agent/blob/main/docs/harness_eval_report/report.md" target="_blank" rel="noopener">Eval report</a><a class="go" href="https://github.com/Wonder0fYou083/swe_agent/blob/main/docs/sandbox-optimization-result/report.md" target="_blank" rel="noopener">Benchmark</a></dd></div>
           </dl>
         </div>
 
         <ul class="figures" aria-label="swe_agent in numbers">
-          <li><b>5</b><span>tagged releases, v0.0.0 to v0.4.0</span></li>
-          <li><b>48</b><span>pull requests merged, each checked by CI</span></li>
-          <li><b>280</b><span>tests in the pytest suite</span></li>
+          <li><b>6</b><span>tagged releases, v0.0.0 to v0.5.0</span></li>
+          <li><b>55</b><span>pull requests merged, each checked by CI</span></li>
+          <li><b>407</b><span>tests in the pytest suite</span></li>
           <li><b>10/10</b><span>eval tasks passed, graded by hidden tests</span></li>
         </ul>
 
         <dl class="rows">
           <div class="row">
             <dt class="row-title">Plan</dt>
-            <dd class="row-body">Five phases, each closed with a devlog and a tagged release. The first four built the single-task agent, the sandbox and the eval harness. Phase 4 turned it into a multi-turn assistant that tracks its context window.</dd>
+            <dd class="row-body">Six phases, each closed with a devlog and a tagged release. The first four built the single-task agent, the sandbox and the eval harness. Phase 4 turned it into a multi-turn assistant that tracks its context window. Phase 5 made it ask before acting and added a macOS Seatbelt sandbox next to Docker.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Build</dt>
-            <dd class="row-body">Five layers: CLI, agent loop, model adapters, tools and telemetry. The loop is model call, tool call, observation, and it stops on a step, cost or wall-time budget. A chat session runs many turns, each with the full history of the earlier ones and its own budgets. Each step reports how many tokens the context holds and, for models with a known window, how full it is, with a warning at 90%. Anthropic and OpenAI adapters talk raw HTTP through httpx with retry and backoff, and share one internal message format. Streaming records time to first token.</dd>
+            <dd class="row-body">Five layers: CLI, agent loop, model adapters, tools and telemetry. The loop is model call, tool call, observation, and it stops on a step, cost or wall-time budget, or when the user declines a command. A chat session runs many turns, each with the full history of the earlier ones and its own budgets. Each step reports how many tokens the context holds and, for models with a known window, how full it is, with a warning at 90%. Anthropic and OpenAI adapters talk raw HTTP through httpx with retry and backoff, and share one internal message format. Streaming records time to first token.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Test</dt>
-            <dd class="row-body">pytest covers the loop, multi-turn sessions, context tracking, both adapters, the sandbox, the CLI and the eval harness. A scripted model stands in for the API, so the suite runs without a key. pyright checks the source in strict mode; ruff lints and formats.</dd>
+            <dd class="row-body">pytest covers the loop, multi-turn sessions, context tracking, approvals, both adapters, both sandboxes, the CLI and the eval harness. A scripted model stands in for the API, so the suite runs without a key. pyright checks the source in strict mode; ruff lints and formats.</dd>
+          </div>
+          <div class="row">
+            <dt class="row-title">Approve</dt>
+            <dd class="row-body">By default commands run on the host, and the agent asks before any command that isn't read-only. Only a short allowlist runs unasked, such as ls, cat, grep and git status, with no shell operators and no paths outside the repository. A declined command ends the run.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Secure</dt>
-            <dd class="row-body">Every shell command runs in a fresh Docker container: no network, a read-only root filesystem, all capabilities dropped, one CPU, 1 GB of memory and a process limit. Only the repository is writable. Tests confirm that escapes fail: writing outside the workspace, reaching the network, a fork bomb, exhausting memory, reading host secrets. gitleaks blocks commits that contain keys.</dd>
+            <dd class="row-body"><span class="nb">--sandbox</span> runs commands under a deny-by-default macOS Seatbelt profile: no network, only the repository and a temporary folder writable, and the API key file unreadable. <span class="nb">--docker</span> runs each one in a fresh container with no network, a read-only root filesystem, all capabilities dropped, and CPU, memory and process limits. Neither sandbox asks before a command. Tests confirm that escapes fail in both, such as writing outside the workspace, reaching the network or reading host secrets. On a scripted eight-command task, Seatbelt added 77 ms to the host's median time, against 878 ms for Docker: about 11 times less. gitleaks blocks commits that contain keys.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Evaluate</dt>
-            <dd class="row-body">A harness runs the agent on 10 bug-fix tasks and grades each with hidden tests. <span class="nb">claude-haiku-5-5</span> passed 10 of 10 for $0.0071 in one run. The tasks are easy, so this shows the harness works end to end and says little about the model. The grader is itself tested against cheating, such as editing the tests or adding a conftest that skips them.</dd>
+            <dd class="row-body">A harness runs the agent on 10 bug-fix tasks and grades each with hidden tests, under Seatbelt by default or in Docker. <span class="nb">claude-haiku-5-5</span> passed 10 of 10 in Docker for $0.0071, and 10 of 10 again under Seatbelt for $0.0074, one run each. The tasks are easy, so this shows the harness works end to end and says little about the model. The grader is itself tested against cheating, such as editing the tests or adding a conftest that skips them.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Release</dt>
-            <dd class="row-body">A Typer CLI that installs with pipx from GitHub and runs from any folder: <span class="nb">swe-agent run</span> for one task, <span class="nb">swe-agent chat</span> for a conversation. GitHub Actions runs lint, type and test jobs on every pull request. MIT licensed.</dd>
+            <dd class="row-body">A Typer CLI that installs with pipx from GitHub and runs from any folder: <span class="nb">swe-agent run</span> for one task, <span class="nb">swe-agent chat</span> for a conversation, with <span class="nb">--yes</span> to skip the approval prompts, or <span class="nb">--sandbox</span> or <span class="nb">--docker</span> to run in a sandbox. GitHub Actions runs lint, type and test jobs on every pull request. MIT licensed.</dd>
           </div>
           <div class="row">
             <dt class="row-title">Observe</dt>
-            <dd class="row-body">Each session writes one JSONL trace: every turn and step with its tokens, context size, cache reads and writes, cost, timings and tool output. In the live run below, prompt caching made the run 31% cheaper. The tracer and logger were selected for the XERJ Corpus Hub.</dd>
+            <dd class="row-body">Each session writes one JSONL trace: every turn and step with its tokens, context size, cache reads and writes, cost, timings and tool output, and whether each command ran unasked, was approved or was declined. In the live run below, prompt caching made the run 31% cheaper. The tracer and logger were selected for the XERJ Corpus Hub.</dd>
           </div>
         </dl>
 
